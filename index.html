@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wizard's Chess</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/pieces/white/knight.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="masthead">
+      <h1>Wizard's Chess</h1>
+    </header>
+
+    <main class="table">
+      <section class="stage">
+        <div id="board-row" class="board-row">
+          <div id="lost-w" class="lost lost-w" aria-label="White pieces taken"></div>
+          <div class="board-wrap" aria-label="Chess board">
+            <div id="board" class="board" role="grid" aria-label="Board"></div>
+            <div id="banner" class="banner" hidden>
+              <p id="banner-title" class="banner-title"></p>
+              <p id="banner-detail" class="banner-detail"></p>
+              <button type="button" id="banner-new" class="btn btn-gold">Play again</button>
+            </div>
+            <div id="promo" class="promo" hidden role="dialog" aria-label="Choose a piece to promote to">
+              <p>Promote to</p>
+              <div id="promo-choices" class="promo-choices"></div>
+            </div>
+          </div>
+          <div id="lost-b" class="lost lost-b" aria-label="Black pieces taken"></div>
+        </div>
+
+        <div class="toolbar">
+          <button type="button" id="btn-full" class="btn btn-full" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" /></svg>
+            <span id="full-label">Full screen</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="below" aria-label="Game details">
+        <div class="status-card">
+          <img id="status-icon" class="status-icon" alt="" />
+          <div>
+            <p id="status" class="status" aria-live="polite"></p>
+            <p id="status-sub" class="status-sub" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div class="match-card">
+          <p id="match" class="match"></p>
+          <p id="settings-note" class="match-note" hidden></p>
+          <button type="button" id="btn-commands" class="btn btn-commands">
+            Commands &amp; settings <kbd id="shortcut"></kbd>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="credit">
+      created by <a href="https://www.instagram.com/madsinmaking/" target="_blank" rel="noopener">@madsinmaking</a>
+      <span class="sep" aria-hidden="true">·</span>
+      <a href="https://buymeacoffee.com/madsinmaking" target="_blank" rel="noopener">support project</a>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

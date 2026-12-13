@@ -1,0 +1,26 @@
+{
+  "name": "wizards-chess",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Hand-drawn wizard's chess you play with your cursor.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "assets:black": "node scripts/build-black-set.mjs",
+    "assets:raster": "node scripts/build-raster.mjs"
+  },
+  "dependencies": {
+    "chess.js": "^1.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.4",
+    "playwright": "^1.62.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.2",
+    "vitest": "^4.1.11"
+  }
+}

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 840" width="840" height="840">
+  <title>Board</title>
+  <defs>
+    <filter id="ink" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="9"/><feDisplacementMap in="SourceGraphic" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="wash"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="2"/><feColorMatrix values="0 0 0 0 0.42  0 0 0 0 0.3  0 0 0 0 0.15  0 0 0 .22 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+    <pattern id="cross" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#2b1d0e" stroke-width="1.2" stroke-opacity=".42"/>
+    </pattern>
+    <pattern id="cross2" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(52)">
+      <line x1="0" y1="0" x2="0" y2="11" stroke="#2b1d0e" stroke-width="1" stroke-opacity=".22"/>
+    </pattern>
+  </defs>
+  <rect x="20" y="20" width="800" height="800" fill="#f1e5c8"/>
+  <rect x="20" y="20" width="800" height="800" fill="#f1e5c8" filter="url(#wash)"/>
+  <g filter="url(#ink)">
+    <rect x="120" y="20" width="100" height="100" fill="#d5bd91"/><rect x="124" y="24" width="92" height="92" fill="url(#cross)"/><rect x="126" y="26" width="88" height="88" fill="url(#cross2)"/>
+    <rect x="320" y="20" width="100" height="100" fill="#d5bd91"/><rect x="324" y="24" width="92" height="92" fill="url(#cross)"/><rect x="326" y="26" width="88" height="88" fill="url(#cross2)"/>
+    <rect x="520" y="20" width="100" height="100" fill="#d5bd91"/><rect x="524" y="24" width="92" height="92" fill="url(#cross)"/><rect x="526" y="26" width="88" height="88" fill="url(#cross2)"/>
+    <rect x="720" y="20" width="100" height="100" fill="#d5bd91"/><rect x="724" y="24" width="92" height="92" fill="url(#cross)"/><rect x="726" y="26" width="88" height="88" fill="url(#cross2)"/>
+    <rect x="20" y="120" width="100" height="100" fill="#d5bd91"/><rect x="24" y="124" width="92" height="92" fill="url(#cross)"/><rect x="26" y="126" width="88" height="88" fill="url(#cross2)"/>
+    <rect x="220" y="120" width="100" height="100" fill="#d5bd91"/><rect x="224" y="124" width="92" height="92" fill="url(#cross)"/><rect x="226" y="126" width="88" height="88" fill="url(#cross2)"/>
+    <rect x="420" y="120" width="100" height="100" fill="#d5bd91"/><rect x="424" y="124" width="92" height="92" fill="url(#cross)"/><rect x="426" y="126" width="88" height="88" fill="url(#cross2)"/>
+    <rect x="620" y="120" width="100" height="100" fill="#d5bd91"/><rect x="624" y="124" width="92" height="92" fill="url(#cross)"/><rect x="626" y="126" width="88" height="88" fill="url(#cross2)"/>
+    <rect x="120" y="220" width="100" height="100" fill="#d5bd91"/><rect x="124" y="224" width="92" height="92" fill="url(#cross)"/><rect x="126" y="226" width="88" height="88" fill="url(#cross2)"/>
+    <rect x="320" y="220" width="100" height="100" fill="#d5bd91"/><rect x="324" y="224" width="92" height="92" fill="url(#cross)"/><rect x="326" y="226" width="88" height="88" fill="url(#cross2)"/>
+    <rect x="520" y="220" width="100" height="100" fill="#d5bd91"/><rect x="524" y="224" width="92" height="92" fill="url(#cross)"/><rect x="526" y="226" width="88" height="88" fill="url(#cross2)"/>
+    <rect x="720" y="220" width="100" height="100" fill="#d5bd91"/><rect x="724" y="224" width="92" height="92" fill="url(#cross)"/><rect x="726" y="226" width="88" height="88" fill="url(#cross2)"/>
+    <rect x="20" y="320" width="100" height="100" fill="#d5bd91"/><rect x="24" y="324" width="92" height="92" fill="url(#cross)"/><rect x="26" y="326" width="88" height="88" fill="url(#cross2)"/>
+    <rect x="220" y="320" width="100" height="100" fill="#d5bd91"/><rect x="224" y="324" width="92" height="92" fill="url(#cross)"/><rect x="226" y="326" width="88" height="88" fill="url(#cross2)"/>
+    <rect x="420" y="320" width="100" height="100" fill="#d5bd91"/><rect x="424" y="324" width="92" height="92" fill="url(#cross)"/><rect x="426" y="326" width="88" height="88" fill="url(#cross2)"/>
+    <rect x="620" y="320" width="100" height="100" fill="#d5bd91"/><rect x="624" y="324" width="92" height="92" fill="url(#cross)"/><rect x="626" y="326" width="88" height="88" fill="url(#cross2)"/>
+    <rect x="120" y="420" width="100" height="100" fill="#d5bd91"/><rect x="124" y="424" width="92" height="92" fill="url(#cross)"/><rect x="126" y="426" width="88" height="88" fill="url(#cross2)"/>
+    <rect x="320" y="420" width="100" height="100" fill="#d5bd91"/><rect x="324" y="424" width="92" height="92" fill="url(#cross)"/><rect x="326" y="426" width="88" height="88" fill="url(#cross2)"/>
+    <rect x="520" y="420" width="100" height="100" fill="#d5bd91"/><rect x="524" y="424" width="92" height="92" fill="url(#cross)"/><rect x="526" y="426" width="88" height="88" fill="url(#cross2)"/>
+    <rect x="720" y="420" width="100" height="100" fill="#d5bd91"/><rect x="724" y="424" width="92" height="92" fill="url(#cross)"/><rect x="726" y="426" width="88" height="88" fill="url(#cross2)"/>
+    <rect x="20" y="520" width="100" height="100" fill="#d5bd91"/><rect x="24" y="524" width="92" height="92" fill="url(#cross)"/><rect x="26" y="526" width="88" height="88" fill="url(#cross2)"/>
+    <rect x="220" y="520" width="100" height="100" fill="#d5bd91"/><rect x="224" y="524" width="92" height="92" fill="url(#cross)"/><rect x="226" y="526" width="88" height="88" fill="url(#cross2)"/>
+    <rect x="420" y="520" width="100" height="100" fill="#d5bd91"/><rect x="424" y="524" width="92" height="92" fill="url(#cross)"/><rect x="426" y="526" width="88" height="88" fill="url(#cross2)"/>
+    <rect x="620" y="520" width="100" height="100" fill="#d5bd91"/><rect x="624" y="524" width="92" height="92" fill="url(#cross)"/><rect x="626" y="526" width="88" height="88" fill="url(#cross2)"/>
+    <rect x="120" y="620" width="100" height="100" fill="#d5bd91"/><rect x="124" y="624" width="92" height="92" fill="url(#cross)"/><rect x="126" y="626" width="88" height="88" fill="url(#cross2)"/>
+    <rect x="320" y="620" width="100" height="100" fill="#d5bd91"/><rect x="324" y="624" width="92" height="92" fill="url(#cross)"/><rect x="326" y="626" width="88" height="88" fill="url(#cross2)"/>
+    <rect x="520" y="620" width="100" height="100" fill="#d5bd91"/><rect x="524" y="624" width="92" height="92" fill="url(#cross)"/><rect x="526" y="626" width="88" height="88" fill="url(#cross2)"/>
+    <rect x="720" y="620" width="100" height="100" fill="#d5bd91"/><rect x="724" y="624" width="92" height="92" fill="url(#cross)"/><rect x="726" y="626" width="88" height="88" fill="url(#cross2)"/>
+    <rect x="20" y="720" width="100" height="100" fill="#d5bd91"/><rect x="24" y="724" width="92" height="92" fill="url(#cross)"/><rect x="26" y="726" width="88" height="88" fill="url(#cross2)"/>
+    <rect x="220" y="720" width="100" height="100" fill="#d5bd91"/><rect x="224" y="724" width="92" height="92" fill="url(#cross)"/><rect x="226" y="726" width="88" height="88" fill="url(#cross2)"/>
+    <rect x="420" y="720" width="100" height="100" fill="#d5bd91"/><rect x="424" y="724" width="92" height="92" fill="url(#cross)"/><rect x="426" y="726" width="88" height="88" fill="url(#cross2)"/>
+    <rect x="620" y="720" width="100" height="100" fill="#d5bd91"/><rect x="624" y="724" width="92" height="92" fill="url(#cross)"/><rect x="626" y="726" width="88" height="88" fill="url(#cross2)"/>
+  </g>
+  <g filter="url(#ink)" fill="none" stroke="#2b1d0e" stroke-linecap="round">
+    <path d="M120 16 L122 824 M16 120 L824 118" stroke-width="2.2"/>
+    <path d="M220 16 L222 824 M16 220 L824 218" stroke-width="2.2"/>
+    <path d="M320 16 L322 824 M16 320 L824 318" stroke-width="2.2"/>
+    <path d="M420 16 L422 824 M16 420 L824 418" stroke-width="2.2"/>
+    <path d="M520 16 L522 824 M16 520 L824 518" stroke-width="2.2"/>
+    <path d="M620 16 L622 824 M16 620 L824 618" stroke-width="2.2"/>
+    <path d="M720 16 L722 824 M16 720 L824 718" stroke-width="2.2"/>
+    <path d="M18 19 L822 17 L821 822 L19 821 Z" stroke-width="4"/>
+    <path d="M8 10 L831 8 L832 832 L9 831 Z" stroke-width="1.6" stroke-opacity=".7"/>
+  </g>
+</svg>

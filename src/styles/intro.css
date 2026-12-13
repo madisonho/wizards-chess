@@ -1,0 +1,600 @@
+/* Opening scene (src/ui/intro.ts), after the Marauder's Map: a crumpled map in two halves,
+   a wand that taps it, lines of ink that bleed up through the paper, footprints wandering
+   the margins. The halves roll apart to uncover the board. */
+
+html.intro-open,
+html.intro-open body {
+  overflow: hidden;
+}
+
+.intro {
+  --map-ink: #24150a;
+  --pace: 1; /* multiplies every duration; set from PACE in intro.ts */
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  color: var(--map-ink);
+  touch-action: none;
+  overscroll-behavior: none;
+}
+
+.intro-half {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  transition: transform calc(2s * var(--pace)) cubic-bezier(0.6, 0, 0.25, 1);
+}
+
+.intro-top {
+  top: 0;
+}
+
+.intro-bottom {
+  bottom: 0;
+}
+
+/* The map: crumpled, stained paper in a hand-inked double border. On the unfurl two rolls
+   of the same paper appear at the seam (src/ui/scroll-roll.ts) and the halves part. */
+.intro-paper {
+  position: absolute;
+  inset: 0;
+  background:
+    var(--crumpled, none) 0 0 / 1100px,
+    #e8d3a0;
+}
+
+/* The two halves read as one sheet until it opens: the texture carries on across the seam
+   (--half is set in intro.ts) and the border is cut at it. */
+.intro-bottom .intro-paper {
+  background-position: 0 calc(-1 * var(--half, 50vh));
+}
+
+.intro:not(.unfurl) .intro-paper {
+  clip-path: inset(0);
+}
+
+/* The sheet's stained edges, which run past the seam so it stays clean. */
+.intro-shade {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.intro-shade::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 120px #7a55283d;
+}
+
+.intro-top .intro-shade::after {
+  bottom: -200px;
+}
+
+.intro-bottom .intro-shade::after {
+  top: -200px;
+}
+
+/* The paper darkens where it curls into the roll, once there is one. */
+.intro-paper {
+  transition: box-shadow calc(0.7s * var(--pace));
+}
+
+.intro.unfurl .intro-top .intro-paper {
+  box-shadow: inset 0 -46px 40px -30px #6b4a2266;
+}
+
+.intro.unfurl .intro-bottom .intro-paper {
+  box-shadow: inset 0 46px 40px -30px #6b4a2266;
+}
+
+.intro-paper .map-border {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+
+.intro-roller {
+  position: absolute;
+  left: 2%;
+  right: 2%;
+  height: 52px;
+  opacity: 0;
+  transform: scaleX(0.2) scaleY(0.6);
+  transition:
+    transform calc(0.7s * var(--pace)) cubic-bezier(0.3, 1.25, 0.4, 1),
+    opacity calc(0.35s * var(--pace));
+}
+
+.intro-top .intro-roller {
+  bottom: -26px;
+}
+
+.intro-bottom .intro-roller {
+  top: -26px;
+}
+
+.intro-roller .roll {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  filter: drop-shadow(0 5px 5px #3a23124d);
+}
+
+/* One pen pass shows at a time (see drawMap in intro.ts). */
+.intro .roll:not(.on),
+.intro .map-border:not(.on) {
+  display: none;
+}
+
+.intro.unfurl .intro-roller {
+  transform: none;
+  opacity: 1;
+}
+
+/* A little unevenness as each roll travels, like paper rolled by hand. */
+.intro.open .intro-top .intro-roller {
+  animation: intro-roll calc(0.5s * var(--pace)) ease-in-out infinite alternate;
+}
+
+.intro.open .intro-bottom .intro-roller {
+  animation: intro-roll calc(0.5s * var(--pace)) ease-in-out calc(-0.25s * var(--pace)) infinite alternate;
+}
+
+@keyframes intro-roll {
+  from {
+    transform: rotate(-0.5deg);
+  }
+  to {
+    transform: rotate(0.5deg) translateY(1px);
+  }
+}
+
+.intro.open .intro-top {
+  transform: translateY(calc(-100% - 50px));
+}
+
+.intro.open .intro-bottom {
+  transform: translateY(calc(100% + 50px));
+}
+
+/* ---- The page of ink ---- */
+
+.intro-page {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 56px 40px;
+  text-align: center;
+  transition:
+    opacity calc(0.9s * var(--pace)) ease-in,
+    filter calc(0.9s * var(--pace)) ease-in;
+}
+
+/* Mischief managed: the ink sinks back into the paper. */
+.intro.unfurl .intro-page,
+.intro.unfurl .intro-steps {
+  opacity: 0;
+  filter: blur(5px);
+}
+
+.intro-title {
+  margin: 0;
+  font: clamp(2rem, 7vw, 3.4rem) / 1 var(--caps);
+  color: var(--map-ink);
+  letter-spacing: 0.04em;
+  opacity: 0;
+  flex: none;
+}
+
+.intro-lines {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: min(600px, 100%);
+}
+
+.intro-line {
+  opacity: 0;
+}
+
+.intro-who {
+  margin: 0;
+  font: italic 0.95rem/1.1 var(--serif);
+  letter-spacing: 0.06em;
+  color: #5a2a14;
+}
+
+.intro-said {
+  margin: 0;
+}
+
+.intro-said .ink {
+  --ink-dry: var(--map-ink);
+  margin-top: 2px;
+}
+
+/* Ink soaking up through the paper from where the wand touched: a dark, spread blot that
+   draws in and sharpens. */
+.intro-title.bleed,
+.intro-line.bleed {
+  animation: intro-bleed calc(1.9s * var(--pace)) cubic-bezier(0.2, 0.6, 0.3, 1) both;
+}
+
+@keyframes intro-bleed {
+  0% {
+    opacity: 0;
+    filter: blur(9px) contrast(1.6);
+  }
+  35% {
+    opacity: 0.75;
+    filter: blur(4px) contrast(1.4);
+  }
+  70% {
+    filter: blur(1px);
+  }
+  100% {
+    opacity: 1;
+    filter: none;
+  }
+}
+
+.intro-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- The wand and its tap ---- */
+
+.intro-wand {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: clamp(150px, 22vw, 230px);
+  opacity: 0;
+  pointer-events: none;
+  transform-origin: 6% 55%; /* the handle, so it swings from the hand */
+  filter: drop-shadow(4px 8px 6px #3a23124d);
+  transition: opacity 0.2s;
+}
+
+/* The wand is the cursor: it follows the pointer (translate, set in intro.ts) with its tip
+   on the hotspot, and dips to the paper on a click. */
+.intro.pointing {
+  cursor: none;
+}
+
+.intro.pointing .intro-wand {
+  opacity: 1;
+}
+
+.intro.unfurl .intro-wand {
+  opacity: 0;
+}
+
+.intro-wand.dip {
+  animation: intro-wand-dip calc(0.5s * var(--pace)) ease-out;
+}
+
+@keyframes intro-wand-dip {
+  0% {
+    rotate: 0deg;
+  }
+  35% {
+    rotate: -9deg;
+  }
+  60% {
+    rotate: 1.5deg; /* tap */
+  }
+  100% {
+    rotate: 0deg;
+  }
+}
+
+/* Before the tap: the oath, faint in the middle of the blank map, over a spot that keeps
+   rippling like a wand tapping the paper, to show where to click. */
+.intro-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  translate: 0 -50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 26px;
+  text-align: center;
+  color: #5a2a14;
+  pointer-events: none;
+  transition: opacity calc(0.6s * var(--pace));
+}
+
+.intro-hint p {
+  margin: 0;
+  padding: 0 24px;
+  font: italic clamp(1.1rem, 2.8vw, 1.5rem) / 1.25 var(--serif);
+  letter-spacing: 0.05em;
+  animation: intro-hint 2.6s ease-in-out infinite alternate;
+}
+
+@keyframes intro-hint {
+  from {
+    opacity: 0.45;
+  }
+  to {
+    opacity: 0.85;
+  }
+}
+
+/* A dot of ink with two rings spreading from it, once a beat. */
+.intro-hint-tap {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--map-ink);
+  animation: intro-hint-dot 1.6s ease-out infinite;
+}
+
+.intro-hint-tap::before,
+.intro-hint-tap::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border: 1.5px solid var(--map-ink);
+  border-radius: 50%;
+  opacity: 0;
+  animation: intro-hint-ring 1.6s ease-out infinite;
+}
+
+.intro-hint-tap::after {
+  animation-delay: 0.25s;
+}
+
+@keyframes intro-hint-dot {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  8% {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  25% {
+    transform: scale(1);
+  }
+}
+
+@keyframes intro-hint-ring {
+  0% {
+    opacity: 0.7;
+    transform: scale(0.6);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(4.5);
+  }
+}
+
+.intro.tapped .intro-hint {
+  opacity: 0;
+}
+
+/* Where the tip touches: a drop of ink that spreads into the paper and a ring of light. */
+.intro-tap {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.intro-tap::before,
+.intro-tap::after {
+  content: '';
+  position: absolute;
+  left: -60px;
+  top: -60px;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  opacity: 0;
+}
+
+.intro-tap::before {
+  background: radial-gradient(closest-side, #24150acc, #24150a55 45%, transparent 75%);
+  filter: blur(2px);
+}
+
+.intro-tap::after {
+  border: 1.5px solid #f6d36b;
+  box-shadow: 0 0 16px #f6d36b99;
+}
+
+.intro-tap.on::before {
+  animation: intro-drop calc(1.6s * var(--pace)) ease-out both;
+}
+
+.intro-tap.on::after {
+  animation: intro-ring calc(0.9s * var(--pace)) ease-out both;
+}
+
+@keyframes intro-drop {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.05);
+  }
+  40% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+}
+
+@keyframes intro-ring {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+/* ---- Footprints (src/ui/footsteps.ts) ---- */
+
+.intro-steps {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transition:
+    opacity calc(0.9s * var(--pace)) ease-in,
+    filter calc(0.9s * var(--pace)) ease-in;
+}
+
+.intro-steps .step {
+  fill: #140c06;
+  animation: intro-step calc(3.2s * var(--pace)) ease-out both;
+}
+
+@keyframes intro-step {
+  0% {
+    opacity: 0;
+    filter: blur(2px);
+  }
+  10% {
+    opacity: 0.9;
+    filter: none;
+  }
+  55% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.intro-steps .step-name {
+  font: italic 13px var(--serif);
+  fill: var(--map-ink);
+  text-anchor: middle;
+  opacity: 0;
+  transition: opacity calc(0.6s * var(--pace));
+}
+
+.intro-steps .step-name.on {
+  opacity: 0.85;
+}
+
+/* ---- Skip ---- */
+
+.intro-skip {
+  position: absolute;
+  top: max(26px, env(safe-area-inset-top));
+  right: 30px;
+  z-index: 2;
+  padding: 6px 14px;
+  border: 1px solid #3a231266;
+  border-radius: 999px;
+  background: #f1e2bb99;
+  color: var(--map-ink);
+  font: 1rem/1 var(--caps);
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: opacity 0.4s;
+}
+
+.intro-skip:hover {
+  border-color: var(--map-ink);
+}
+
+.intro-skip:focus-visible {
+  outline: 2px solid var(--map-ink);
+  outline-offset: 3px;
+}
+
+.intro.unfurl .intro-skip {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---- Phones: the page stays inside the border (and clear of Skip) ---- */
+
+@media (max-width: 600px) {
+  .intro-page {
+    gap: 12px;
+    padding: 66px 32px 36px;
+  }
+
+  .intro-lines {
+    gap: 8px;
+  }
+
+  .intro-shade::after {
+    box-shadow: inset 0 0 70px #7a55283d;
+  }
+
+  .intro-skip {
+    top: 32px;
+    right: 32px;
+    padding: 5px 12px;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-height: 480px) {
+  .intro-page {
+    gap: 6px;
+    padding: 30px 40px;
+  }
+
+  .intro-lines {
+    gap: 4px;
+  }
+}
+
+/* ---- Reduced motion: lines fade in, then the map fades to the board ---- */
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-title.bleed,
+  .intro-line.bleed {
+    animation: none;
+    opacity: 1;
+    transition: opacity 0.6s;
+  }
+
+  .intro-title,
+  .intro-line {
+    transition: opacity 0.6s;
+  }
+
+  .intro-half,
+  .intro-roller {
+    transition: none;
+  }
+
+  .intro {
+    transition: opacity 0.6s;
+  }
+
+  .intro.unfurl {
+    opacity: 0;
+  }
+}

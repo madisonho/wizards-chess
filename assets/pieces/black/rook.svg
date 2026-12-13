@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 120 150" width="120" height="150">
+  <title>Black rook</title>
+  <defs>
+    <filter id="ink" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="11"/>
+      <feDisplacementMap in="SourceGraphic" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <pattern id="hatch" width="4.5" height="4.5" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)">
+      <line x1="0" y1="0" x2="0" y2="4.5" stroke="#16120d" stroke-width="1.1" stroke-opacity=".5"/>
+    </pattern>
+    <clipPath id="shade"><path d="M67 0 C61 50 73 100 65 150 L130 150 L130 0 Z"/></clipPath>
+    <path id="tower" d="M40 127 L44 62 L76 62 L80 127 Z"/>
+    <path id="crown" d="M36 55 L36 40 L45 40 L45 46 L53.5 46 L53.5 40 L66.5 40 L66.5 46 L75 46 L75 40 L84 40 L84 55 Z"/>
+  </defs>
+  <ellipse cx="63" cy="140" rx="40" ry="6" fill="#16120d" opacity=".16"/>
+  <g filter="url(#ink)" stroke="#16120d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M28 127 L28 134 A32 7.5 0 0 0 92 134 L92 127 Z" fill="#596068"/>
+    <path d="M28 127 L28 134 A32 7.5 0 0 0 92 134 L92 127 Z" fill="url(#hatch)" clip-path="url(#shade)" stroke="none"/>
+    <ellipse cx="60" cy="127" rx="32" ry="7.5" fill="#7c838c"/>
+    <!-- flag -->
+    <path d="M60 41 L60 15" fill="none"/>
+    <path d="M60 16 C68 17 74 15 83 19 C75 22 69 21 60 26 Z" fill="#2f6b4f"/>
+    <!-- tower -->
+    <use href="#tower" fill="#7c838c"/>
+    <use href="#tower" fill="url(#hatch)" clip-path="url(#shade)" stroke="none"/>
+    <use href="#tower" fill="none"/>
+    <g fill="none" stroke-width="1.3" stroke-opacity=".75">
+      <path d="M43.3 74 L76.7 74 M42.5 89 L77.5 89 M41.8 101 L78.2 101 M41 114 L79 114"/>
+      <path d="M52 62 L52 74 M68 62 L68 74 M60 74 L60 76 M47 89 L47 101 M73 89 L73 101 M60 89 L60 101 M48 101 L48 114 M72 101 L72 114 M46 114 L46 127 M74 114 L74 127"/>
+    </g>
+    <!-- window eyes -->
+    <path d="M48.5 87 L48.5 81 C48.5 76.5 55.5 76.5 55.5 81 L55.5 87 Z" fill="#16120d" fill-opacity=".85"/>
+    <path d="M64.5 87 L64.5 81 C64.5 76.5 71.5 76.5 71.5 81 L71.5 87 Z" fill="#16120d" fill-opacity=".85"/>
+    <g stroke="none" fill="#a2a8b0"><circle cx="53.4" cy="81" r="1.1"/><circle cx="69.4" cy="81" r="1.1"/></g>
+    <!-- door -->
+    <path d="M52 127 L52 113 C52 104.5 68 104.5 68 113 L68 127 Z" fill="#2f6b4f"/>
+    <path d="M60 106 L60 127 M52.5 116 L67.5 116" fill="none" stroke-width="1.3"/>
+    <circle cx="64.5" cy="120" r="1.2" fill="#c9d2da" stroke-width="1"/>
+    <!-- ledge + battlements -->
+    <path d="M37 62 L83 62 L81 54 L39 54 Z" fill="#a2a8b0"/>
+    <use href="#crown" fill="#7c838c"/>
+    <use href="#crown" fill="url(#hatch)" clip-path="url(#shade)" stroke="none"/>
+    <use href="#crown" fill="none"/>
+  </g>
+</svg>

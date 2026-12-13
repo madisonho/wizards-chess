@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 170" width="90" height="170">
+  <title>Quill</title>
+  <defs><filter id="ink" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter><pattern id="hatch" width="4.5" height="4.5" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)"><line x1="0" y1="0" x2="0" y2="4.5" stroke="#2b1d0e" stroke-width="1.1" stroke-opacity=".5"/></pattern></defs>
+  <g filter="url(#ink)" stroke="#2b1d0e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M78 6 C52 18 28 50 22 104 C22 112 24 118 26 122 C40 100 56 80 66 56 C74 38 78 22 78 6 Z" fill="#f3ead6"/>
+    <path d="M78 6 C70 30 60 58 46 84 C38 98 30 110 26 122 C40 100 56 80 66 56 C74 38 78 22 78 6 Z" fill="url(#hatch)" stroke="none"/>
+    <path d="M77 9 C62 44 42 86 24 126" fill="none" stroke-width="1.8"/>
+    <path d="M70 26 L60 30 M66 40 L52 46 M60 54 L44 62 M54 66 L36 76 M46 80 L30 92 M66 32 L72 38 M60 48 L68 54 M54 62 L62 68" fill="none" stroke-width="1.2"/>
+    <path d="M24 124 L14 158 L18 160 L28 127 Z" fill="#6b4423"/>
+    <path d="M14 158 L11 166" fill="none" stroke-width="2"/>
+    <path d="M44 34 C46 40 44 46 40 50" fill="none" stroke="#9b2c2c" stroke-width="3"/>
+  </g>
+</svg>

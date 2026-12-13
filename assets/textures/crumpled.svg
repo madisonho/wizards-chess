@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <title>Crumpled parchment</title>
+  <!-- Creases: ridged turbulence lit from the upper left, so folds catch light on one side. -->
+  <filter id="creases" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="turbulence" baseFrequency="0.0045 0.0065" numOctaves="5" seed="11" stitchTiles="stitch" result="n"/>
+    <feDiffuseLighting in="n" lighting-color="#fff" surfaceScale="6" result="lit">
+      <feDistantLight azimuth="225" elevation="38"/>
+    </feDiffuseLighting>
+    <feComponentTransfer in="lit" result="lift">
+      <feFuncR type="linear" slope="0.75" intercept="0.42"/>
+      <feFuncG type="linear" slope="0.75" intercept="0.42"/>
+      <feFuncB type="linear" slope="0.75" intercept="0.42"/>
+    </feComponentTransfer>
+    <feComposite in="lift" in2="SourceGraphic" operator="arithmetic" k1="1" k2="0" k3="0" k4="0"/>
+  </filter>
+  <!-- Tea stains and foxing. -->
+  <filter id="stains" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.006" numOctaves="4" seed="27" stitchTiles="stitch"/>
+    <feColorMatrix values="0 0 0 0 0.42  0 0 0 0 0.27  0 0 0 0 0.1  0 0 0 3.2 -1.45"/>
+  </filter>
+  <filter id="grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="5" stitchTiles="stitch"/>
+    <feColorMatrix values="0 0 0 0 0.3  0 0 0 0 0.2  0 0 0 0 0.08  0 0 0 0.14 0"/>
+  </filter>
+  <rect width="600" height="600" fill="#ecd9a8" filter="url(#creases)"/>
+  <rect width="600" height="600" filter="url(#stains)" opacity="0.42"/>
+  <rect width="600" height="600" filter="url(#grain)"/>
+</svg>

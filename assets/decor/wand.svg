@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 90" width="200" height="90">
+  <title>Wand</title>
+  <defs><filter id="ink" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+  <g filter="url(#ink)" stroke="#2b1d0e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="rotate(-18 100 50)">
+      <path d="M58 45.5 L176 48.6 L176 51.4 L58 54.5 Z" fill="#a87443"/>
+      <path d="M14 42 C28 40 50 41 63 43.5 L63 56.5 C50 59 28 60 14 58 C9 54 9 46 14 42 Z" fill="#6b4423"/>
+      <path d="M24 41.5 L24 58.5 M32 41 L32 59 M40 41.2 L40 58.8 M48 41.8 L48 58.2 M56 42.6 L56 57.4" fill="none" stroke-width="1.4" stroke="#e7c58e" stroke-opacity=".8"/>
+      <circle cx="11" cy="50" r="6.5" fill="#6b4423"/>
+      <path d="M66 50.5 L170 50" fill="none" stroke="#e7c58e" stroke-width="1" stroke-opacity=".7"/>
+    </g>
+    <g class="sparkle">
+      <path d="M180 8 L183.5 19 L194 22.5 L183.5 26 L180 37 L176.5 26 L166 22.5 L176.5 19 Z" fill="#f6d36b" stroke-width="1.8"/>
+      <circle cx="162" cy="9" r="2" fill="#f6d36b" stroke-width="1.2"/>
+      <circle cx="194" cy="42" r="1.6" fill="#f6d36b" stroke-width="1.2"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 120 150" width="120" height="150">
+  <title>Black pawn, attacking</title>
+  <defs>
+    <filter id="ink" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="7"/>
+      <feDisplacementMap in="SourceGraphic" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <pattern id="hatch" width="4.5" height="4.5" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)">
+      <line x1="0" y1="0" x2="0" y2="4.5" stroke="#16120d" stroke-width="1.1" stroke-opacity=".5"/>
+    </pattern>
+    <clipPath id="shade"><path d="M67 0 C61 50 73 100 65 150 L130 150 L130 0 Z"/></clipPath>
+    <path id="body" d="M42 127 C42 108 45 96 50 90 C54 87 66 87 70 90 C75 96 78 108 78 127 Z"/>
+    <circle id="head" cx="60" cy="73" r="14"/>
+    <path id="helm" d="M45 71 C45 51 75 51 75 71 Z"/>
+    <circle id="shield" cx="47" cy="105" r="14"/>
+  </defs>
+  <ellipse cx="63" cy="140" rx="40" ry="6" fill="#16120d" opacity=".16"/>
+  <g filter="url(#ink)" stroke="#16120d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M28 127 L28 134 A32 7.5 0 0 0 92 134 L92 127 Z" fill="#596068"/>
+    <path d="M28 127 L28 134 A32 7.5 0 0 0 92 134 L92 127 Z" fill="url(#hatch)" clip-path="url(#shade)" stroke="none"/>
+    <ellipse cx="60" cy="127" rx="32" ry="7.5" fill="#7c838c"/>
+    <path d="M8 84 L22 84 M4 96 L22 96 M10 108 L22 108" fill="none" stroke-width="1.6" stroke-opacity=".55"/>
+    <!-- levelled spear -->
+    <path d="M30 94 L92 94 L92 97.6 L30 97.6 Z" fill="#596068"/>
+    <path d="M92 91 C100 92 106 94 113 95.8 C106 97.6 100 99.6 92 100.6 Z" fill="#a2a8b0"/>
+    <path d="M96 95.8 L104 95.8" stroke-width="1.4"/>
+    <path d="M88 91 C86 86 82 84 78 82 M88 100 C86 104 83 107 79 109" stroke="#2f6b4f" stroke-width="3.2"/>
+    <g transform="rotate(8 60 127)">
+    <!-- body -->
+    <use href="#body" fill="#7c838c"/>
+    <use href="#body" fill="url(#hatch)" clip-path="url(#shade)" stroke="none"/>
+    <use href="#body" fill="none"/>
+    <path d="M45 117 C54 120 66 120 75 117" fill="none" stroke-width="1.5"/>
+    <path d="M46 101 C55 104 65 104 74 101 L75 107 C65 110 55 110 45 107 Z" fill="#2f6b4f"/>
+    <rect x="58" y="102.5" width="6" height="6" rx="1" fill="#c9d2da" stroke-width="1.6"/>
+    <!-- arm driving the spear -->
+    <path d="M66 89 C73 89 79 90 84 91 L84 98.5 C78 98.5 72 98 66 97 Z" fill="#7c838c"/>
+    <circle cx="84.5" cy="95.8" r="4.6" fill="#a2a8b0"/>
+    <!-- head -->
+    <use href="#head" fill="#a2a8b0"/>
+    <use href="#head" fill="url(#hatch)" clip-path="url(#shade)" stroke="none"/>
+    <use href="#head" fill="none"/>
+    <!-- helmet -->
+    <path d="M60 54 C58 46 62 41 67 39 C65 45 65 50 63 55 Z" fill="#2f6b4f"/>
+    <use href="#helm" fill="#7c838c"/>
+    <use href="#helm" fill="url(#hatch)" clip-path="url(#shade)" stroke="none"/>
+    <use href="#helm" fill="none"/>
+    <path d="M60 55 L60 70" fill="none" stroke-width="1.5"/>
+    <path d="M41 71 C48 67 72 67 79 71 C72 75 48 75 41 71 Z" fill="#a2a8b0"/>
+    <!-- face -->
+    <g stroke="none" fill="#16120d">
+      <ellipse cx="54.5" cy="79" rx="1.7" ry="2.3"/>
+      <ellipse cx="65.5" cy="79" rx="1.7" ry="2.3"/>
+    </g>
+    <path d="M51 75.8 L57 76.6 M63 76.6 L69 75.8" fill="none" stroke-width="1.6"/>
+    <path d="M57.5 84.5 C59 85.4 61 85.4 62.5 84.5" fill="none" stroke-width="1.4"/>
+    <g stroke="none" fill="#2f6b4f" opacity=".28"><ellipse cx="50.5" cy="83" rx="3" ry="1.8"/><ellipse cx="69.5" cy="83" rx="3" ry="1.8"/></g>
+    <!-- shield -->
+    <use href="#shield" fill="#2f6b4f"/>
+    <circle cx="47" cy="105" r="10" fill="none" stroke-width="1.5"/>
+    <path d="M47 97.5 L49.2 102.8 L54.5 105 L49.2 107.2 L47 112.5 L44.8 107.2 L39.5 105 L44.8 102.8 Z" fill="#c9d2da" stroke-width="1.5"/>
+    <path d="M47 91 A14 14 0 0 1 61 105 A14 14 0 0 1 52 118" fill="none" stroke="#1d4836" stroke-width="3" stroke-opacity=".6"/>
+    <use href="#shield" fill="none"/>
+    </g>
+  </g>
+</svg>

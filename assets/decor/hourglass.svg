@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 120" width="80" height="120">
+  <title>Hourglass</title>
+  <defs><filter id="ink" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter><pattern id="hatch" width="4.5" height="4.5" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)"><line x1="0" y1="0" x2="0" y2="4.5" stroke="#2b1d0e" stroke-width="1.1" stroke-opacity=".5"/></pattern></defs>
+  <g filter="url(#ink)" stroke="#2b1d0e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18 14 C18 40 36 50 36 60 C36 70 18 80 18 106 L62 106 C62 80 44 70 44 60 C44 50 62 40 62 14 Z" fill="#f7f1e0" fill-opacity=".85"/>
+    <path class="sand-top" d="M23 30 C27 44 37 50 39 58 L41 58 C43 50 53 44 57 30 Z" fill="#d4a72c" stroke-width="1.4"/>
+    <path class="sand-bottom" d="M22 103 C26 92 34 88 40 86 C46 88 54 92 58 103 Z" fill="#d4a72c" stroke-width="1.4"/>
+    <path d="M40 58 L40 86" fill="none" stroke="#d4a72c" stroke-width="1.6" stroke-dasharray="2 3"/>
+    <path d="M26 20 C27 34 32 42 36 48" fill="none" stroke="#fff" stroke-width="2" stroke-opacity=".8"/>
+    <path d="M10 6 L70 6 L68 15 L12 15 Z M10 114 L70 114 L68 105 L12 105 Z" fill="#6b4423"/>
+    <path d="M14 15 L14 105 M66 15 L66 105" fill="none" stroke-width="3.4"/>
+    <path d="M14 15 L14 105 M66 15 L66 105" fill="none" stroke="#a87443" stroke-width="1.4"/>
+  </g>
+</svg>
